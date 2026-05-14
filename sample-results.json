@@ -1,0 +1,69 @@
+[
+  {
+    "country_zh": "美国",
+    "country_en": "United States",
+    "status": "found",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=Paracetamol",
+    "keyword": "Paracetamol",
+    "original": [
+      "Active ingredient: Acetaminophen 500mg",
+      "Inactive ingredients: corn starch, magnesium stearate, povidone, pregelatinized starch",
+      "Dosage: Adults and children 12 years and over: take 2 tablets every 4 to 6 hours while symptoms last. Do not exceed 8 tablets in 24 hours."
+    ],
+    "translated": [
+      "活性成分：对乙酰氨基酚 500mg",
+      "辅料：玉米淀粉、硬脂酸镁、聚维酮、预胶化淀粉",
+      "用法用量：成人和12岁以上儿童：症状持续时每4-6小时服用2片。24小时内不超过8片。"
+    ]
+  },
+  {
+    "country_zh": "日本",
+    "country_en": "Japan",
+    "status": "found",
+    "url": "https://www.pmda.go.jp/PmdaSearch/iyakuSearch/",
+    "keyword": "アセトアミノフェン",
+    "original": [
+      "有効成分：アセトアミノフェン 300mg",
+      "添加物：乳糖水和物、トウモロコシデンプン、ヒドロキシプロピルセルロース、ステアリン酸マグネシウム",
+      "用法・用量：通常、成人には1回300〜500mgを経口投与する。"
+    ],
+    "translated": [
+      "有效成分：对乙酰氨基酚 300mg",
+      "辅料：乳糖水合物、玉米淀粉、羟丙纤维素、硬脂酸镁",
+      "用法用量：通常成人1次300-500mg口服给药。"
+    ]
+  },
+  {
+    "country_zh": "俄罗斯",
+    "country_en": "Russia",
+    "status": "found",
+    "url": "https://grls.rosminzdrav.ru/Default.aspx",
+    "keyword": "Парацетамол",
+    "original": [
+      "Действующее вещество: Парацетамол - 500 мг",
+      "Вспомогательные вещества: крахмал картофельный - 30 мг, желатин - 5 мг, кислота стеариновая - 5 мг, сахар молочный (лактоза) - 10 мг",
+      "Внутрь, по 500 мг - 1 г 3-4 раза в сутки"
+    ],
+    "translated": [
+      "活性物质：对乙酰氨基酚 - 500 mg",
+      "辅料：马铃薯淀粉 - 30 mg，明胶 - 5 mg，硬脂酸 - 5 mg，乳糖 - 10 mg",
+      "口服，每次500 mg - 1 g，每日3-4次"
+    ]
+  },
+  {
+    "country_zh": "卢森堡",
+    "country_en": "Luxembourg",
+    "status": "not_found",
+    "url": "https://sante.public.lu/fr.html",
+    "keyword": "Paracétamol",
+    "note": "已使用法语关键词搜索卢森堡上市药物清单(AMM)，未找到该药品。卢森堡仅公布AMM清单，详细文件发布在原产国(比利时、法国、德国)网站上。建议到原产国查询。"
+  },
+  {
+    "country_zh": "保加利亚",
+    "country_en": "Bulgaria",
+    "status": "not_found",
+    "url": "https://www.bda.bg/",
+    "keyword": "Парацетамол",
+    "note": "保加利亚药品局官网无直接搜索框，已按字母排序浏览查找，未找到该药品信息。搜索使用了保加利亚语关键词。"
+  }
+]

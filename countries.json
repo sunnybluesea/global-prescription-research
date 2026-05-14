@@ -1,0 +1,741 @@
+{
+  "_version": "1.0",
+  "_author": "张海龙",
+  "_description": "各国处方调研国家配置数据库 - 35+国家/地区官方药品监管机构搜索信息",
+  "countries": [
+    {
+      "id": "US",
+      "name_zh": "美国",
+      "name_en": "United States",
+      "name_local": "United States",
+      "language": "en",
+      "search_language": "en",
+      "agency": "FDA",
+      "agency_name_zh": "美国食品药品监督管理局",
+      "databases": [
+        {
+          "name": "Drugs@FDA",
+          "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm",
+          "search_type": "direct",
+          "search_param": "searchterm"
+        },
+        {
+          "name": "Orange Book",
+          "url": "https://www.accessdata.fda.gov/scripts/cder/ob/index.cfm",
+          "search_type": "direct",
+          "search_param": "SearchTerm"
+        },
+        {
+          "name": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/",
+          "search_type": "web"
+        }
+      ],
+      "notes": "FDA数据库信息量极大，包含Drugs@FDA、橙皮书、BE一致性指南、非活性成分数据库、溶出数据库等。注意名称格式差异（如绒促性素CHORIONIC GONADOTROPIN vs Chorionic Gonadotrophin）"
+    },
+    {
+      "id": "JP",
+      "name_zh": "日本",
+      "name_en": "Japan",
+      "name_local": "日本",
+      "language": "ja",
+      "search_language": "ja",
+      "agency": "PMDA",
+      "agency_name_zh": "日本药品医疗器械综合机构",
+      "databases": [
+        {
+          "name": "PMDA 医療用医薬品",
+          "url": "https://www.pmda.go.jp/PmdaSearch/iyakuSearch/",
+          "search_type": "direct",
+          "search_param": "generalName",
+          "notes": "需使用日文一般名搜索，可通过JAN网站(http://moldb.nihs.go.jp/jan/)获取日文名"
+        },
+        {
+          "name": "PMDA 添付文書",
+          "url": "https://www.info.pmda.go.jp/psearch/html/menu_tenpu_base.html",
+          "search_type": "direct"
+        },
+        {
+          "name": "日本橙皮书",
+          "url": "http://www.jp-orangebook.gr.jp/",
+          "search_type": "web"
+        }
+      ],
+      "notes": "日本对批准药品信息公开程度极高，有说明书、IF文件、申报资料和审评报告。说明书不良反应全面，但一般不包含毒理研究。需先获取准确的日文名称再搜索。"
+    },
+    {
+      "id": "RU",
+      "name_zh": "俄罗斯",
+      "name_en": "Russia",
+      "name_local": "Россия",
+      "language": "ru",
+      "search_language": "ru",
+      "agency": "Rosminzdrav",
+      "agency_name_zh": "俄罗斯卫生部",
+      "databases": [
+        {
+          "name": "GRLS 国家药品注册",
+          "url": "https://grls.rosminzdrav.ru/Default.aspx",
+          "search_type": "direct",
+          "search_param": "searchterm",
+          "notes": "在橘色方框'国家注册药品'内输入俄文名搜索，可下载说明书查看处方组成和辅料用量"
+        }
+      ],
+      "notes": "俄罗斯是少数公布处方中辅料用量的国家。需要先将商品名或活性成分翻译为俄语。搜索后可二次筛选剂型、规格等。阿根廷查不到的品种可查俄罗斯。"
+    },
+    {
+      "id": "FR",
+      "name_zh": "法国",
+      "name_en": "France",
+      "name_local": "France",
+      "language": "fr",
+      "search_language": "fr",
+      "agency": "ANSM",
+      "agency_name_zh": "法国药品安全局",
+      "databases": [
+        {
+          "name": "ANSM 药品数据库",
+          "url": "http://base-donnees-publique.medicaments.gouv.fr/",
+          "search_type": "direct",
+          "search_param": "searchterm"
+        },
+        {
+          "name": "Vidal",
+          "url": "https://www.vidal.fr/",
+          "search_type": "web",
+          "notes": "可查询法国药品处方信息"
+        }
+      ],
+      "notes": "1967年加入欧共体。官方网站可查询SPC和说明书，Vidal网站可补充查询处方信息。支持法语搜索。"
+    },
+    {
+      "id": "DE",
+      "name_zh": "德国",
+      "name_en": "Germany",
+      "name_local": "Deutschland",
+      "language": "de",
+      "search_language": "de",
+      "agency": "PEI/BfArM",
+      "agency_name_zh": "德国药品局",
+      "databases": [
+        {
+          "name": "PEI",
+          "url": "https://www.pei.de/DE/home/de-node.html",
+          "search_type": "direct",
+          "notes": "选择英文界面后搜索，有SPC和说明书信息"
+        }
+      ],
+      "notes": "1967年加入欧共体。德国药品局（PEI）官网支持英文和德文界面。"
+    },
+    {
+      "id": "IT",
+      "name_zh": "意大利",
+      "name_en": "Italy",
+      "name_local": "Italia",
+      "language": "it",
+      "search_language": "it",
+      "agency": "AIFA",
+      "agency_name_zh": "意大利药品局",
+      "databases": [
+        {
+          "name": "AIFA 药品数据库",
+          "url": "https://farmaci.agenziafarmaco.gov.it/bancadatifarmaci/",
+          "search_type": "direct",
+          "search_param": "searchterm"
+        }
+      ],
+      "notes": "1967年加入欧共体。可搜索活性成分或商品名，支持英语/意大利语。有PIL、SPC等信息，可使用意大利语名称二次搜索。"
+    },
+    {
+      "id": "NL",
+      "name_zh": "荷兰",
+      "name_en": "Netherlands",
+      "name_local": "Nederland",
+      "language": "nl",
+      "search_language": "en",
+      "agency": "CBG-MEB",
+      "agency_name_zh": "荷兰药品评价局",
+      "databases": [
+        {
+          "name": "CBG-MEB 药品信息",
+          "url": "https://www.cbg-meb.nl/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "1967年加入欧共体。搜索商品名可获取产品信息，可下载SPC、PIL、PAR等文件。"
+    },
+    {
+      "id": "BE",
+      "name_zh": "比利时",
+      "name_en": "Belgium",
+      "name_local": "België",
+      "language": "nl,fr,de",
+      "search_language": "en",
+      "agency": "FAMHP",
+      "agency_name_zh": "比利时药品评价局",
+      "databases": [
+        {
+          "name": "FAMHP 授权药物信息",
+          "url": "https://www.famhp.be/en",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "1967年加入欧共体。官方语言为法语、荷兰语和德语。可在英文界面搜索，可下载SPC、Leaflet。"
+    },
+    {
+      "id": "LU",
+      "name_zh": "卢森堡",
+      "name_en": "Luxembourg",
+      "name_local": "Luxembourg",
+      "language": "fr,de,lb",
+      "search_language": "fr",
+      "agency": "Santé publique",
+      "agency_name_zh": "卢森堡公共卫生部",
+      "databases": [
+        {
+          "name": "卢森堡上市药物清单",
+          "url": "https://sante.public.lu/fr.html",
+          "search_type": "direct",
+          "notes": "只能查询已上市药物清单（AMM），相关文件发布在原产国（比利时、法国、德国）公共网站上"
+        }
+      ],
+      "notes": "1967年加入欧共体。只能查询AMM清单，详细文件需到原产国网站获取。"
+    },
+    {
+      "id": "GB",
+      "name_zh": "英国",
+      "name_en": "United Kingdom",
+      "name_local": "United Kingdom",
+      "language": "en",
+      "search_language": "en",
+      "agency": "MHRA",
+      "agency_name_zh": "英国药品和健康产品管理局",
+      "databases": [
+        {
+          "name": "MHRA Products",
+          "url": "https://products.mhra.gov.uk/",
+          "search_type": "direct",
+          "search_param": "searchterm"
+        }
+      ],
+      "notes": "1973年加入欧共体（已脱欧）。搜索商品名后可勾选SPC、PIL、PAR筛选结果。"
+    },
+    {
+      "id": "DK",
+      "name_zh": "丹麦",
+      "name_en": "Denmark",
+      "name_local": "Danmark",
+      "language": "da",
+      "search_language": "en",
+      "agency": "DKMA",
+      "agency_name_zh": "丹麦药品局",
+      "databases": [
+        {
+          "name": "DKMA 药品信息",
+          "url": "https://laegemiddelstyrelsen.dk/en/",
+          "search_type": "direct"
+        },
+        {
+          "name": "Medicinpriser",
+          "url": "https://www.medicinpriser.dk/",
+          "search_type": "direct",
+          "notes": "价格查询"
+        }
+      ],
+      "notes": "1973年加入欧共体。英文界面友好，支持英文搜索查看价格和药品信息。"
+    },
+    {
+      "id": "IE",
+      "name_zh": "爱尔兰",
+      "name_en": "Ireland",
+      "name_local": "Ireland",
+      "language": "en,ga",
+      "search_language": "en",
+      "agency": "HPRA",
+      "agency_name_zh": "爱尔兰药品局",
+      "databases": [
+        {
+          "name": "HPRA",
+          "url": "https://www.hpra.ie/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "1973年加入欧共体。建议商品名和活性成分同时搜索。有PAR文件可能提及BE参比制剂。"
+    },
+    {
+      "id": "GR",
+      "name_zh": "希腊",
+      "name_en": "Greece",
+      "name_local": "Ελλάδα",
+      "language": "el",
+      "search_language": "en",
+      "agency": "EOF",
+      "agency_name_zh": "希腊药品国家组织",
+      "databases": [
+        {
+          "name": "EOF 药品数据库",
+          "url": "https://www.eof.gr/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "1981年加入欧共体。有PSC、PIL、PAR、价格等信息，具体信息会链接到EMA。建议先切换到英文界面。"
+    },
+    {
+      "id": "PT",
+      "name_zh": "葡萄牙",
+      "name_en": "Portugal",
+      "name_local": "Portugal",
+      "language": "pt",
+      "search_language": "en",
+      "agency": "INFARMED",
+      "agency_name_zh": "葡萄牙药品局",
+      "databases": [
+        {
+          "name": "INFARMED",
+          "url": "https://www.infarmed.pt/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "1986年加入欧共体。搜索后右侧可下载文件。支持英文版本。"
+    },
+    {
+      "id": "ES",
+      "name_zh": "西班牙",
+      "name_en": "Spain",
+      "name_local": "España",
+      "language": "es",
+      "search_language": "es",
+      "agency": "AEMPS",
+      "agency_name_zh": "西班牙药品和健康产品局",
+      "databases": [
+        {
+          "name": "AEMPS CIMA",
+          "url": "https://cima.aemps.es/cima/publico/home.html",
+          "search_type": "direct",
+          "search_param": "searchterm"
+        }
+      ],
+      "notes": "1986年加入欧共体。可通过西班牙商品名搜索（前提在西班牙上市）。全球约5亿人口说西班牙语。"
+    },
+    {
+      "id": "AT",
+      "name_zh": "奥地利",
+      "name_en": "Austria",
+      "name_local": "Österreich",
+      "language": "de",
+      "search_language": "en",
+      "agency": "BASG",
+      "agency_name_zh": "奥地利药政管理局",
+      "databases": [
+        {
+          "name": "BASG 药品索引",
+          "url": "https://www.basg.gv.at/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "1995年加入欧盟。可在Market Surveillance下Austrian Medicinal Product Index搜索。支持英文切换。"
+    },
+    {
+      "id": "SE",
+      "name_zh": "瑞典",
+      "name_en": "Sweden",
+      "name_local": "Sverige",
+      "language": "sv",
+      "search_language": "en",
+      "agency": "MPA",
+      "agency_name_zh": "瑞典药品局",
+      "databases": [
+        {
+          "name": "MPA 药品数据库",
+          "url": "https://www.lakemedelsverket.se/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "1995年加入欧共体。支持英文界面切换，可下载PDF说明书。"
+    },
+    {
+      "id": "FI",
+      "name_zh": "芬兰",
+      "name_en": "Finland",
+      "name_local": "Suomi",
+      "language": "fi,sv",
+      "search_language": "en",
+      "agency": "Fimea",
+      "agency_name_zh": "芬兰药品局",
+      "databases": [
+        {
+          "name": "Fimea 药品搜索",
+          "url": "https://www.fimea.fi/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "1995年加入欧共体。支持英文界面。搜索后可下载PDF文件。"
+    },
+    {
+      "id": "MT",
+      "name_zh": "马耳他",
+      "name_en": "Malta",
+      "name_local": "Malta",
+      "language": "mt,en",
+      "search_language": "en",
+      "agency": "MMA",
+      "agency_name_zh": "马耳他药品管理局",
+      "databases": [
+        {
+          "name": "MMA 药品查询",
+          "url": "https://medicinesauthority.gov.mt/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2004年加入欧盟。官方语言马耳他语和英语。可查获准上市药品详细信息。"
+    },
+    {
+      "id": "CY",
+      "name_zh": "塞浦路斯",
+      "name_en": "Cyprus",
+      "name_local": "Κύπρος",
+      "language": "el,tr",
+      "search_language": "en",
+      "agency": "MoH",
+      "agency_name_zh": "塞浦路斯卫生部",
+      "databases": [
+        {
+          "name": "塞浦路斯药品搜索",
+          "url": "https://www.moh.gov.cy/moh/moh.nsf/index_en/index_en?OpenDocument",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2004年加入欧盟。界面与希腊类似。搜索界面支持英语。"
+    },
+    {
+      "id": "PL",
+      "name_zh": "波兰",
+      "name_en": "Poland",
+      "name_local": "Polska",
+      "language": "pl",
+      "search_language": "en",
+      "agency": "URPL",
+      "agency_name_zh": "波兰药品注册办公室",
+      "databases": [
+        {
+          "name": "URPL 药品数据库",
+          "url": "https://www.urpl.gov.pl/pl",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2004年加入欧盟。支持英文界面。IR、CEN程序进入波兰的品种可能信息不全。"
+    },
+    {
+      "id": "HU",
+      "name_zh": "匈牙利",
+      "name_en": "Hungary",
+      "name_local": "Magyarország",
+      "language": "hu",
+      "search_language": "en",
+      "agency": "OGYÉI",
+      "agency_name_zh": "匈牙利国家药品机构",
+      "databases": [
+        {
+          "name": "OGYÉI 药品数据库",
+          "url": "https://ogyei.gov.hu/index.php?lang=en",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2004年加入欧盟。支持英文界面。部分产品有PAR、RMP。注意上市状态缩写（TK=有效、CTK=EMA授权等）。"
+    },
+    {
+      "id": "CZ",
+      "name_zh": "捷克",
+      "name_en": "Czech Republic",
+      "name_local": "Česká republika",
+      "language": "cs",
+      "search_language": "en",
+      "agency": "SÚKL",
+      "agency_name_zh": "捷克国家药品机构",
+      "databases": [
+        {
+          "name": "SÚKL 药品数据库",
+          "url": "http://www.sukl.cz/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2004年加入欧盟。支持英文界面。有PAR、PIL等信息。"
+    },
+    {
+      "id": "SK",
+      "name_zh": "斯洛伐克",
+      "name_en": "Slovakia",
+      "name_local": "Slovensko",
+      "language": "sk",
+      "search_language": "en",
+      "agency": "ŠÚKL",
+      "agency_name_zh": "斯洛伐克国家药品机构",
+      "databases": [
+        {
+          "name": "ŠÚKL 药品数据库",
+          "url": "http://www.sukl.sk/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2004年加入欧盟。支持英文界面。点击MAH可查看许可人所有上市药品。"
+    },
+    {
+      "id": "SI",
+      "name_zh": "斯洛文尼亚",
+      "name_en": "Slovenia",
+      "name_local": "Slovenija",
+      "language": "sl",
+      "search_language": "en",
+      "agency": "CBZ",
+      "agency_name_zh": "斯洛文尼亚药品数据库",
+      "databases": [
+        {
+          "name": "CBZ 药品检索",
+          "url": "http://www.cbz.si/cbz/bazazdr2.nsf/Search/$searchForm?SearchView",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2004年加入欧盟。斯洛文尼亚语搜索。"
+    },
+    {
+      "id": "EE",
+      "name_zh": "爱沙尼亚",
+      "name_en": "Estonia",
+      "name_local": "Eesti",
+      "language": "et",
+      "search_language": "en",
+      "agency": "Ravimiregister",
+      "agency_name_zh": "爱沙尼亚药品注册处",
+      "databases": [
+        {
+          "name": "爱沙尼亚药品注册",
+          "url": "https://www.ravimiregister.ee/en/default.aspx?pv=HumRavimid.Otsing",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2004年加入欧盟。支持英文界面搜索。"
+    },
+    {
+      "id": "LV",
+      "name_zh": "拉脱维亚",
+      "name_en": "Latvia",
+      "name_local": "Latvija",
+      "language": "lv",
+      "search_language": "en",
+      "agency": "ZVA",
+      "agency_name_zh": "拉脱维亚国家药品局",
+      "databases": [
+        {
+          "name": "ZVA 药品数据库",
+          "url": "https://www.zva.gov.lv/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2004年加入欧盟。支持英文界面搜索。"
+    },
+    {
+      "id": "LT",
+      "name_zh": "立陶宛",
+      "name_en": "Lithuania",
+      "name_local": "Lietuva",
+      "language": "lt",
+      "search_language": "en",
+      "agency": "VVKT",
+      "agency_name_zh": "立陶宛国家药品管控局",
+      "databases": [
+        {
+          "name": "VVKT 药品搜索",
+          "url": "https://www.vvkt.lt/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2004年加入欧盟。支持英文界面。"
+    },
+    {
+      "id": "RO",
+      "name_zh": "罗马尼亚",
+      "name_en": "Romania",
+      "name_local": "România",
+      "language": "ro",
+      "search_language": "en",
+      "agency": "ANMDM",
+      "agency_name_zh": "罗马尼亚国家药品局",
+      "databases": [
+        {
+          "name": "ANMDM 药品索引",
+          "url": "https://www.anm.ro/anmdm/en/index.html",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2007年加入欧盟。支持英文界面。商品名检索后可能链接至EMA查看详细信息。"
+    },
+    {
+      "id": "BG",
+      "name_zh": "保加利亚",
+      "name_en": "Bulgaria",
+      "name_local": "България",
+      "language": "bg",
+      "search_language": "en",
+      "agency": "BDA",
+      "agency_name_zh": "保加利亚药品局",
+      "databases": [
+        {
+          "name": "BDA 注册药品",
+          "url": "https://www.bda.bg/",
+          "search_type": "direct",
+          "notes": "按字母排序查找，未见直接检索链接"
+        }
+      ],
+      "notes": "2007年加入欧盟。无直接搜索框，按字母排序浏览查找。"
+    },
+    {
+      "id": "HR",
+      "name_zh": "克罗地亚",
+      "name_en": "Croatia",
+      "name_local": "Hrvatska",
+      "language": "hr",
+      "search_language": "en",
+      "agency": "HALMED",
+      "agency_name_zh": "克罗地亚国家药械机构",
+      "databases": [
+        {
+          "name": "HALMED 药品数据库",
+          "url": "https://www.halmed.hr/",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "2013年加入欧盟。支持英文界面。有产品信息数据库，可下载说明书。"
+    },
+    {
+      "id": "IS",
+      "name_zh": "冰岛",
+      "name_en": "Iceland",
+      "name_local": "Ísland",
+      "language": "is",
+      "search_language": "en",
+      "agency": "IMA",
+      "agency_name_zh": "冰岛药品局",
+      "databases": [
+        {
+          "name": "IMA",
+          "url": "https://www.ima.is/",
+          "search_type": "web"
+        }
+      ],
+      "notes": "EEA成员国（非欧盟）。冰岛语。信息可能较少，可通过EMA获取。"
+    },
+    {
+      "id": "NO",
+      "name_zh": "挪威",
+      "name_en": "Norway",
+      "name_local": "Norge",
+      "language": "no",
+      "search_language": "en",
+      "agency": "NoMA",
+      "agency_name_zh": "挪威药品局",
+      "databases": [
+        {
+          "name": "Legemiddelsøk",
+          "url": "https://www.legemiddelsok.no/",
+          "search_type": "direct",
+          "search_param": "searchterm"
+        }
+      ],
+      "notes": "EEA成员国（非欧盟）。可输入活性成分检索，点击产品获取说明书，常链接至EMA。"
+    },
+    {
+      "id": "AR",
+      "name_zh": "阿根廷",
+      "name_en": "Argentina",
+      "name_local": "Argentina",
+      "language": "es",
+      "search_language": "es",
+      "agency": "ANMAT",
+      "agency_name_zh": "阿根廷药监局",
+      "databases": [
+        {
+          "name": "ANMAT 公共查询",
+          "url": "https://www.argentina.gob.ar/anmat",
+          "search_type": "direct",
+          "notes": "页面下滑找到药品查询入口，公共查询无需账号"
+        }
+      ],
+      "notes": "阿根廷公布处方中辅料用量，是重要信息源。部分西班牙语界面。使用公共查询（无需账号）。"
+    },
+    {
+      "id": "AU",
+      "name_zh": "澳大利亚",
+      "name_en": "Australia",
+      "name_local": "Australia",
+      "language": "en",
+      "search_language": "en",
+      "agency": "TGA",
+      "agency_name_zh": "澳大利亚医疗用品管理局",
+      "databases": [
+        {
+          "name": "ARTG 注册簿",
+          "url": "https://www.tga.gov.au/",
+          "search_type": "direct",
+          "notes": "搜索ARTG（澳大利亚治疗用品注册簿）"
+        }
+      ],
+      "notes": "TGA监管药品、医疗器械等。药品需取得ARTG注册号才能上市。"
+    },
+    {
+      "id": "EU_EMA",
+      "name_zh": "欧盟EMA（集中审评）",
+      "name_en": "EU EMA (Centralised)",
+      "name_local": "European Medicines Agency",
+      "language": "en",
+      "search_language": "en",
+      "agency": "EMA",
+      "agency_name_zh": "欧洲药品管理局",
+      "databases": [
+        {
+          "name": "EMA 药品数据库",
+          "url": "https://www.ema.europa.eu/en/medicines",
+          "search_type": "direct"
+        }
+      ],
+      "notes": "集中审评程序(CP)药品在EMA官网查询。所有欧盟成员国有效。"
+    },
+    {
+      "id": "EU_HMA",
+      "name_zh": "欧盟HMA（互认程序）",
+      "name_en": "EU HMA (MRP/DCP)",
+      "name_local": "Heads of Medicines Agencies",
+      "language": "en",
+      "search_language": "en",
+      "agency": "HMA",
+      "agency_name_zh": "欧洲药品监管机构负责人组织",
+      "databases": [
+        {
+          "name": "MRI 互认药品",
+          "url": "https://mri.medagencies.org/Human/",
+          "search_type": "direct",
+          "notes": "收载互认程序(MRP)和分散审评程序(DCP)批准的药品，包含几乎所有欧盟国家的直接检索链接"
+        }
+      ],
+      "notes": "HMA收载互认程序批准的药品，包含欧盟28国+冰岛+挪威+列支敦士登的药品检索链接。是重要的集中查询入口。"
+    }
+  ],
+  "translation_tools": [
+    {"name": "谷歌翻译", "url": "https://translate.google.com/"},
+    {"name": "MyMemory", "url": "http://mymemory.translated.net/zh/"},
+    {"name": "Excite日中翻译", "url": "http://www.excite.co.jp/world/chinese/"}
+  ],
+  "drug_name_tools": [
+    {"name": "马丁代尔大典", "notes": "Proprietary Preparations部分查看各国商品名"},
+    {"name": "GENERIC DRUGS", "url": "http://www.ndrugs.com/"},
+    {"name": "Drugs.com", "url": "https://www.drugs.com/"},
+    {"name": "KEGG DRUG", "url": "http://www.genome.jp/kegg/drug/", "notes": "查询不同国家药品名变体"},
+    {"name": "JAN 日文名查询", "url": "http://moldb.nihs.go.jp/jan/"},
+    {"name": "DrugFuture", "notes": "初步了解品种在各国药典收载情况"}
+  ],
+  "search_priority_groups": {
+    "tier1_fastest": ["US", "JP", "GB", "EU_EMA", "EU_HMA"],
+    "tier2_good": ["DE", "FR", "IT", "ES", "NL", "RU", "AU", "AR"],
+    "tier3_moderate": ["BE", "DK", "IE", "PT", "SE", "FI", "AT", "NO", "PL", "CZ", "HU"],
+    "tier4_slower": ["GR", "CY", "MT", "SK", "SI", "EE", "LV", "LT", "RO", "BG", "HR", "IS", "LU"]
+  }
+}

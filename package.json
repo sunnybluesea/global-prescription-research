@@ -1,0 +1,37 @@
+{
+  "name": "prescription-research-skill",
+  "version": "1.0.0",
+  "description": "各国处方调研工作流 - 自动搜索35+国家官方药品数据库，提取处方组成与用量，生成结构化Word报告",
+  "author": "张海龙",
+  "license": "MIT",
+  "keywords": [
+    "prescription-research",
+    "pharmaceutical",
+    "drug-database",
+    "FDA",
+    "EMA",
+    "PMDA",
+    "claude-code-skill",
+    "处方调研",
+    "药品调研"
+  ],
+  "main": "generate-report.js",
+  "scripts": {
+    "generate": "node generate-report.js",
+    "test": "node generate-report.js --drug \"Paracetamol\" --form \"Tablet\" --strength \"500mg\" --results sample-results.json --output test-report.docx"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "docx": "^9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "bugs": {
+    "url": ""
+  },
+  "homepage": ""
+}
